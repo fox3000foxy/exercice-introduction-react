@@ -1,7 +1,7 @@
 import { faDatabase, faFileAlt, faGamepad, faGlobe, faPalette, faPuzzlePiece, faStar, faSync, faTools } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 
-const About = () => {
+const About = (): React.JSX.Element => {
   return (
     <div className="container">
       <h1>About This Project</h1>

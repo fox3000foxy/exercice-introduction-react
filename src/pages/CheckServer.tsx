@@ -5,22 +5,28 @@ import { useLocation } from 'react-router-dom';
 import LoadingSpinner from '../components/LoadingSpinner';
 import ServerCard from '../components/ServerCard';
 import { mcServerAPI } from '../services/api';
+import { ServerData } from '../types';
 
-const CheckServer = () => {
+interface LocationState {
+  serverAddress?: string;
+}
+
+const CheckServer = (): React.JSX.Element => {
   const location = useLocation();
-  const [serverAddress, setServerAddress] = useState('');
-  const [serverData, setServerData] = useState(null);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState(null);
+  const [serverAddress, setServerAddress] = useState<string>('');
+  const [serverData, setServerData] = useState<ServerData | null>(null);
+  const [loading, setLoading] = useState<boolean>(false);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    if (location.state?.serverAddress) {
-      setServerAddress(location.state.serverAddress);
-      checkServer(location.state.serverAddress);
+    const state = location.state as LocationState;
+    if (state?.serverAddress) {
+      setServerAddress(state.serverAddress);
+      checkServer(state.serverAddress);
     }
   }, [location.state]);
 
-  const checkServer = async (address) => {
+  const checkServer = async (address: string): Promise<void> => {
     if (!address.trim()) {
       setError('Please enter a server address');
       return;
@@ -47,7 +53,7 @@ const CheckServer = () => {
     }
   };
 
-  const handleCheckServer = async (e) => {
+  const handleCheckServer = async (e: React.FormEvent<HTMLFormElement>): Promise<void> => {
     e.preventDefault();
     checkServer(serverAddress);
   };

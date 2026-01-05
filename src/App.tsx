@@ -4,7 +4,7 @@ import About from './pages/About';
 import CheckServer from './pages/CheckServer';
 import Home from './pages/Home';
 
-function App() {
+function App(): React.JSX.Element {
   return (
     <Router>
       <div className="App">

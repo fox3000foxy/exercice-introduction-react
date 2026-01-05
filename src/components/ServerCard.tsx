@@ -1,5 +1,6 @@
+import { ServerCardProps } from '../types';
 
-const ServerCard = ({ server, onRemove }) => {
+const ServerCard = ({ server, onRemove }: ServerCardProps): React.JSX.Element => {
   const { address, name, online, players, version, motd, icon } = server;
 
   return (
@@ -44,9 +45,9 @@ const ServerCard = ({ server, onRemove }) => {
         </div>
       )}
 
-      {onRemove && (
+      {onRemove && server.id !== undefined && (
         <button 
-          onClick={() => onRemove(server.id)} 
+          onClick={() => onRemove(server.id!)} 
           style={{ marginTop: '1rem', backgroundColor: 'var(--danger-color)' }}
         >
           Remove from Favorites

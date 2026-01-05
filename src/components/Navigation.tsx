@@ -2,10 +2,10 @@ import { faHome, faInfoCircle, faSearch } from '@fortawesome/free-solid-svg-icon
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { Link, useLocation } from 'react-router-dom';
 
-const Navigation = () => {
+const Navigation = (): React.JSX.Element => {
   const location = useLocation();
 
-  const isActive = (path) => {
+  const isActive = (path: string): string => {
     return location.pathname === path ? 'active' : '';
   };
 
